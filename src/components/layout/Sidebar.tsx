@@ -5,7 +5,7 @@ import {
   Users, UserCog, CalendarDays, AlertTriangle, Zap, Scale,
   CalendarCheck, Shield, BookOpen, BarChart3, ClipboardCheck, GitBranch,
   HandshakeIcon, Settings, ChevronLeft, ChevronRight, PlusCircle, DollarSign, GitMerge,
-  Briefcase, Folders, ChevronsUpDown,
+  Briefcase, Folders, ChevronsUpDown, Presentation,
 } from 'lucide-react';
 import { useUIStore } from '../../store/useUIStore';
 import { useDataStore } from '../../store/useDataStore';
@@ -65,6 +65,7 @@ const navGroups = [
   {
     label: 'Intelligence',
     items: [
+      { path: '/steerco', icon: Presentation, label: 'STEERCO' },
       { path: '/reports', icon: BarChart3, label: 'Reports' },
       { path: '/weekly-review', icon: ClipboardCheck, label: 'Weekly Review' },
       { path: '/handover', icon: HandshakeIcon, label: 'Handover View' },

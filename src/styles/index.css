@@ -4959,7 +4959,937 @@ input, textarea, select {
     text-decoration: underline !important;
     color: #000 !important;
   }
+
+  .steerco-slide-wrapper {
+    break-after: page;
+    page-break-after: always;
+    margin-bottom: 0 !important;
+  }
+
+  .steerco-slide-wrapper:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .steerco-slide-canvas {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    min-height: auto !important;
+  }
 }
+
+/* ============================================================
+   STEERCO Presentation View (PowerPoint-Style Slides)
+   ============================================================ */
+
+.steerco-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.steerco-page.is-presenting {
+  max-width: none;
+  background: var(--bg-base);
+  min-height: 100%;
+}
+
+.steerco-page:fullscreen {
+  padding: 20px 28px;
+  background: var(--bg-base);
+  overflow-y: auto;
+}
+
+.steerco-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.steerco-jump-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.steerco-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.steerco-jump-pill:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-xs);
+}
+
+.steerco-jump-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.steerco-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.steerco-slide-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.steerco-slide-wrapper.present {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.steerco-slide-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px;
+}
+
+.steerco-slide-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.03em;
+}
+
+.steerco-slide-toolbar-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* 16:9 Executive Slide Card */
+.steerco-slide-canvas {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: 26px 32px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+  min-height: 580px;
+}
+
+.steerco-slide-accent-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--accent), hsl(262, 72%, 58%), var(--teal));
+}
+
+.steerco-slide-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.steerco-slide-kicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.steerco-dot {
+  opacity: 0.5;
+}
+
+.steerco-slide-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.steerco-slide-subtitle {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.steerco-slide-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.steerco-slide-date {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.steerco-slide-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+
+.steerco-slide-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+/* Callout & KPI Row */
+.steerco-callout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.steerco-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.steerco-kpi-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--kpi-color, var(--accent));
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.steerco-kpi-val {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--kpi-color, var(--text-primary));
+  line-height: 1.1;
+}
+
+.steerco-kpi-lbl {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.steerco-kpi-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Panels & Columns */
+.steerco-two-col {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+  flex: 1;
+}
+
+.steerco-three-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  flex: 1;
+}
+
+.steerco-panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.steerco-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.steerco-panel-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.steerco-empty {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* Stacked Task Bar & Compact Rows */
+.steerco-stacked-bar {
+  height: 12px;
+  border-radius: var(--radius-full);
+  background: var(--bg-muted);
+  overflow: hidden;
+  display: flex;
+  gap: 2px;
+}
+
+.steerco-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.steerco-legend-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.steerco-legend-row i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.steerco-compact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.steerco-compact-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+}
+
+.steerco-compact-row.danger {
+  border-left: 3px solid var(--danger);
+}
+
+.steerco-compact-row.warning {
+  border-left: 3px solid var(--warning);
+}
+
+.steerco-pill {
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.steerco-pill.danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.steerco-pill.warning {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.steerco-pill.info {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.steerco-row-text {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.steerco-row-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* Gantt Slide */
+.steerco-gantt-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.steerco-chip {
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.steerco-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.steerco-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.steerco-gantt-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.steerco-gantt-header {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.steerco-gantt-label-col {
+  width: 240px;
+  flex-shrink: 0;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-right: 1px solid var(--border);
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.steerco-gantt-label-col.task {
+  padding-left: 26px;
+  justify-content: space-between;
+}
+
+.steerco-gantt-track-col {
+  flex: 1;
+  position: relative;
+  height: 100%;
+  min-width: 0;
+}
+
+.steerco-gantt-meta-col {
+  width: 96px;
+  flex-shrink: 0;
+  padding: 0 12px;
+  border-left: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+.steerco-gantt-meta-col.task {
+  justify-content: flex-end;
+  font-size: 10px;
+}
+
+.steerco-gantt-tick {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.steerco-gantt-today-head {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--danger);
+  z-index: 4;
+}
+
+.steerco-gantt-today-head span {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--danger);
+  color: #fff;
+  font-size: 8px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+.steerco-gantt-today-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: var(--danger);
+  opacity: 0.55;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.steerco-gantt-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.steerco-gantt-group {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.steerco-gantt-group:last-child {
+  border-bottom: none;
+}
+
+.steerco-gantt-row {
+  display: flex;
+  align-items: stretch;
+}
+
+.steerco-gantt-row.milestone {
+  height: 36px;
+  background: rgba(127, 127, 127, 0.04);
+}
+
+.steerco-gantt-row.task {
+  height: 26px;
+}
+
+.steerco-gantt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.steerco-gantt-m-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.steerco-gantt-t-name {
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.steerco-owner-chip {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.steerco-gantt-m-span {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 10px;
+  border-radius: 5px;
+  border: 1px solid;
+  background: var(--bg-surface);
+  overflow: hidden;
+  opacity: 0.85;
+}
+
+.steerco-gantt-m-fill {
+  height: 100%;
+  opacity: 0.45;
+}
+
+.steerco-gantt-diamond {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  border: 2px solid;
+  transform: translate(-50%, -50%) rotate(45deg);
+  z-index: 3;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.steerco-gantt-diamond.actual {
+  border-color: var(--bg-surface);
+  z-index: 4;
+}
+
+.steerco-gantt-task-bar {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 10px;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.steerco-gantt-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 8px 14px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.steerco-gantt-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.steerco-gantt-legend i {
+  width: 10px;
+  height: 6px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.steerco-diamond-icon {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+
+/* Risks Slide */
+.steerco-risk-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.steerco-risk-stat {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-top: 3px solid;
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.steerco-risk-stat-num {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.steerco-risk-stat-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.steerco-risk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.steerco-risk-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid;
+  border-radius: var(--radius-md);
+}
+
+.steerco-risk-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.steerco-score-pill {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+}
+
+.steerco-risk-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.steerco-risk-mitigation {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.steerco-risk-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.steerco-issue-banner {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+}
+
+.steerco-issue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.steerco-issue-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+/* Next Steps Slide */
+.steerco-col-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.steerco-next-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+
+.steerco-next-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.steerco-next-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Present Mode */
+.steerco-present-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.steerco-present-slide-holder {
+  width: 100%;
+}
+
+.steerco-present-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 1220px;
+  padding: 10px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  flex-wrap: wrap;
+}
+
+.steerco-present-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.steerco-present-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.steerco-present-dot.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+@media (max-width: 1024px) {
+  .steerco-kpi-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .steerco-two-col,
+  .steerco-three-col {
+    grid-template-columns: 1fr;
+  }
+  .steerco-risk-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .steerco-slide-canvas {
+    padding: 18px 16px;
+  }
+  .steerco-gantt-label-col {
+    width: 150px;
+  }
+  .steerco-gantt-meta-col {
+    width: 68px;
+  }
+  .steerco-present-dot-lbl {
+    display: none;
+  }
+}
+
 
 
 

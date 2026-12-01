@@ -43,6 +43,7 @@ const PAGE_TITLES: Record<string, string> = {
   '/meetings': 'Meetings',
   '/raid': 'RAID View',
   '/notes': 'Project Notebook',
+  '/steerco': 'STEERCO · Steering Committee',
   '/reports': 'Reports & Dashboards',
   '/weekly-review': 'Weekly Review',
   '/timeline': 'Project Timeline',

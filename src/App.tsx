@@ -33,6 +33,7 @@ import Settings from './pages/Settings';
 import Budget from './pages/Budget';
 import ChangeRequests from './pages/ChangeRequests';
 import Portfolio from './pages/Portfolio';
+import Steerco from './pages/Steerco';
 import LoadingScreen from './components/ui/LoadingScreen';
 
 export default function App() {
@@ -101,6 +102,7 @@ export default function App() {
           <Route path="raid" element={<RAID />} />
           <Route path="notes" element={<Notes />} />
           <Route path="reports" element={<Reports />} />
+          <Route path="steerco" element={<Steerco />} />
           <Route path="weekly-review" element={<WeeklyReview />} />
           <Route path="timeline" element={<Timeline />} />
           <Route path="handover" element={<Handover />} />
